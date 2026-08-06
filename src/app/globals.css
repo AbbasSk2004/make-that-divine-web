@@ -15,6 +15,7 @@
 @theme inline {
   --font-sans: var(--font-montserrat);
   --font-serif: var(--font-lora);
+  --font-script: var(--font-dancing-script);
 }
 
 @layer base {

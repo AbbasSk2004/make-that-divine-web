@@ -8,17 +8,31 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a
           href="#"
-          className="flex items-center gap-2.5 font-sans text-sm font-semibold uppercase tracking-widest text-foreground"
+          className="flex items-center gap-3 text-foreground"
         >
           <Image
             src="/logo-without_text.png"
             alt="Make That Divine microphone logo"
             width={997}
-            height={1234}
+            height={1390}
             priority
             className="h-10 w-auto object-contain"
           />
-          Make That Divine
+          <span className="mt-1 flex flex-col items-center justify-center leading-none">
+            <span className="font-sans text-lg font-bold tracking-[0.25em] text-foreground">
+              MAKE
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span aria-hidden className="h-px w-3 bg-copper" />
+              <span className="font-sans text-[8px] font-bold uppercase tracking-widest text-foreground">
+                That
+              </span>
+              <span aria-hidden className="h-px w-3 bg-copper" />
+            </span>
+            <span className="-mt-1.5 font-script text-2xl text-foreground">
+              Divine
+            </span>
+          </span>
         </a>
 
         <ul className="hidden items-center gap-10 md:flex">
