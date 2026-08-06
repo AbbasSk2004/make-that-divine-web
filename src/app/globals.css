@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Brand palette — "Make That Divine" */
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-ivory: #f5e2d8;
+  --color-taupe: #dcbdb2;
+  --color-light-gray: #eaeae8;
+  --color-copper: #b98c65;
+  --color-dark-gray: #979799;
+}
+
+/* Fonts are provided as CSS variables by next/font (see layout.tsx) */
+@theme inline {
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-lora);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
