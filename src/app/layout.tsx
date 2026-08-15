@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Lora, Dancing_Script } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -39,11 +37,7 @@ export default function RootLayout({
       lang="en"
       className={`${montserrat.variable} ${lora.variable} ${dancingScript.variable} antialiased`}
     >
-      <body>
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
