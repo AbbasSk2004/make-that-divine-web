@@ -62,7 +62,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-foreground/5 bg-white/70 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-50 w-full border-b border-foreground/5 bg-white/70 backdrop-blur-md">
       <nav className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <a
           href="#"
@@ -128,41 +129,47 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <div
-        aria-hidden={!isOpen}
-        className={`fixed inset-0 top-16 z-40 touch-none bg-foreground/35 transition-opacity duration-300 md:hidden ${isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
-        onClick={closeMenu}
-      />
+      </header>
 
-      <aside
-        aria-label="Mobile navigation"
-        className={`fixed right-0 top-16 z-50 flex h-[calc(100dvh-4rem)] w-[min(20rem,88vw)] touch-none flex-col overflow-hidden overscroll-contain border-l border-foreground/10 bg-white px-6 py-7 shadow-2xl transition-transform duration-300 ease-out md:hidden ${isOpen ? "translate-x-0" : "translate-x-full"}`}
-      >
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper">
-          Explore Make That Divine
-        </p>
-        <ul className="mt-7 space-y-1">
-          {links.map((link) => (
-            <li key={link}>
-              <a
-                href={`#${link.toLowerCase()}`}
-                onClick={closeMenu}
-                className="flex items-center justify-between border-b border-foreground/10 py-4 font-serif text-2xl text-foreground transition-colors hover:text-copper"
-              >
-                {link}
-                <ArrowUpRight aria-hidden className="h-4 w-4 text-copper" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href="#contact"
-          onClick={closeMenu}
-          className="mt-auto inline-flex items-center justify-center bg-copper px-5 py-4 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-copper/90"
-        >
-          Book a Call
-        </a>
-      </aside>
-    </header>
+      {isOpen && (
+        <>
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 top-16 z-40 touch-none bg-foreground/35 md:hidden"
+            onClick={closeMenu}
+          />
+
+          <aside
+            aria-label="Mobile navigation"
+            className="fixed right-0 top-16 z-50 flex h-[calc(100dvh-4rem)] w-[min(20rem,88vw)] touch-none flex-col overflow-hidden overscroll-contain border-l border-foreground/10 bg-white px-6 py-7 shadow-2xl md:hidden"
+          >
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper">
+              Explore Make That Divine
+            </p>
+            <ul className="mt-7 space-y-1">
+              {links.map((link) => (
+                <li key={link}>
+                  <a
+                    href={`#${link.toLowerCase()}`}
+                    onClick={closeMenu}
+                    className="flex items-center justify-between border-b border-foreground/10 py-4 font-serif text-2xl text-foreground transition-colors hover:text-copper"
+                  >
+                    {link}
+                    <ArrowUpRight aria-hidden className="h-4 w-4 text-copper" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="mt-auto inline-flex items-center justify-center bg-copper px-5 py-4 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-copper/90"
+            >
+              Book a Call
+            </a>
+          </aside>
+        </>
+      )}
+    </>
   );
 }
