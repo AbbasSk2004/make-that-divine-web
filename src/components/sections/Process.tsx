@@ -33,32 +33,33 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="w-full bg-ivory/20 py-32">
-      <div className="mx-auto max-w-4xl px-6">
-        <h2 className="mb-20 text-center font-serif text-4xl font-medium tracking-tight text-foreground lg:text-5xl">
+    <section id="process" className="w-full bg-ivory/20 py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-4xl px-5 sm:px-6">
+        <h2 className="mb-12 text-center font-serif text-3xl font-medium tracking-tight text-foreground sm:mb-20 sm:text-4xl lg:text-5xl">
           Our Process
         </h2>
 
-        <div className="space-y-20">
+        <div className="space-y-12 sm:space-y-20">
           {steps.map((step, index) => (
             <div
               key={step.number}
-              className="group relative flex items-start gap-12"
+              className="group relative flex items-start gap-4 sm:gap-12"
               style={{
-                marginLeft: index % 2 === 0 ? "0" : "3rem",
+                marginLeft: index % 2 === 0 ? "0" : undefined,
+                paddingLeft: index % 2 === 0 ? undefined : "clamp(1.5rem, 10vw, 3rem)",
               }}
             >
               <div className="flex-shrink-0">
-                <span className="font-serif text-6xl font-medium text-copper/20 md:text-8xl">
+                <span className="font-serif text-5xl font-medium text-copper/20 sm:text-6xl md:text-8xl">
                   {step.number}
                 </span>
               </div>
 
               <div className="flex-1 pt-4">
-                <h3 className="mb-3 font-serif text-2xl font-medium text-foreground lg:text-3xl">
+                <h3 className="mb-2 font-serif text-xl font-medium text-foreground sm:mb-3 sm:text-2xl lg:text-3xl">
                   {step.title}
                 </h3>
-                <p className="font-sans text-base leading-relaxed text-foreground/60 lg:text-lg">
+                <p className="font-sans text-sm leading-7 text-foreground/60 sm:text-base sm:leading-relaxed lg:text-lg">
                   {step.description}
                 </p>
               </div>

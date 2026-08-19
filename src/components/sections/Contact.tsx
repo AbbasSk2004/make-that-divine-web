@@ -4,15 +4,15 @@ import Magnet from "@/components/Magnet";
 
 export default function Contact() {
   return (
-    <section id="contact" className="w-full bg-taupe/10 py-32">
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 md:grid-cols-2">
+    <section id="contact" className="w-full bg-taupe/10 py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:gap-16 sm:px-6 md:grid-cols-2">
         {/* Left: headline + contact details */}
         <div className="flex flex-col">
-          <h2 className="font-serif text-4xl italic leading-tight text-foreground lg:text-5xl">
+          <h2 className="font-serif text-3xl italic leading-tight text-foreground sm:text-4xl lg:text-5xl">
             Let&rsquo;s make your podcast easier to run and impossible to ignore.
           </h2>
 
-          <div className="mt-12 space-y-3">
+          <div className="mt-8 space-y-3 sm:mt-12">
             <a
               href="mailto:hello@makethatdivine.com"
               className="block font-sans text-base text-foreground/70 transition-colors duration-200 hover:text-copper"
@@ -41,7 +41,7 @@ export default function Contact() {
         {/* Right: minimal form */}
         <form
           onSubmit={(e) => e.preventDefault()}
-          className="flex flex-col gap-8"
+          className="flex flex-col gap-6 sm:gap-8"
         >
           <input
             type="text"
@@ -66,7 +66,7 @@ export default function Contact() {
             <Magnet padding={80} magnetStrength={3}>
               <button
                 type="submit"
-                className="bg-copper px-8 py-4 font-sans text-xs font-semibold uppercase tracking-wider text-background transition-colors duration-300 hover:bg-copper/90"
+                className="bg-copper px-6 py-4 font-sans text-xs font-semibold uppercase tracking-wider text-background transition-colors duration-300 hover:bg-copper/90 sm:px-8"
               >
                 Send Message
               </button>

@@ -39,9 +39,9 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="w-full bg-white py-32">
-      <div className="mx-auto max-w-3xl px-6">
-        <h2 className="mb-16 text-center font-serif text-4xl font-medium tracking-tight text-foreground lg:text-5xl">
+    <section id="faq" className="w-full bg-white py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
+        <h2 className="mb-10 text-center font-serif text-3xl font-medium tracking-tight text-foreground sm:mb-16 sm:text-4xl lg:text-5xl">
           Frequently Asked Questions
         </h2>
 
@@ -49,13 +49,13 @@ export default function FAQ() {
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="border-b border-foreground/10 py-6"
+              className="border-b border-foreground/10 py-5 sm:py-6"
             >
               <button
                 onClick={() => toggle(index)}
                 className="flex w-full items-start justify-between gap-4 text-left transition-colors duration-200 hover:text-copper"
               >
-                <span className="font-serif text-xl text-foreground">
+                <span className="font-serif text-lg leading-snug text-foreground sm:text-xl">
                   {faq.question}
                 </span>
                 <span className="flex-shrink-0 text-copper">
@@ -68,7 +68,7 @@ export default function FAQ() {
               </button>
 
               {openIndex === index && (
-                <p className="mt-4 font-sans text-base leading-relaxed text-foreground/70">
+                <p className="mt-4 font-sans text-sm leading-7 text-foreground/70 sm:text-base sm:leading-relaxed">
                   {faq.answer}
                 </p>
               )}

@@ -19,7 +19,14 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-x: none;
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
   }
 }
