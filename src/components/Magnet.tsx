@@ -27,8 +27,7 @@ const Magnet: React.FC<MagnetProps> = ({
   const magnetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (disabled) {
-      setPosition({ x: 0, y: 0 });
+    if (disabled || !window.matchMedia('(pointer: fine)').matches) {
       return;
     }
 

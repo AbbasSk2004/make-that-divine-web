@@ -115,10 +115,15 @@ interface AuroraProps {
   speed?: number;
 }
 
+const DEFAULT_COLOR_STOPS = ['#5227FF', '#7cff67', '#5227FF'];
+
 export default function Aurora(props: AuroraProps) {
-  const { colorStops = ['#5227FF', '#7cff67', '#5227FF'], amplitude = 1.0, blend = 0.5 } = props;
+  const { colorStops = DEFAULT_COLOR_STOPS, amplitude = 1.0, blend = 0.5 } = props;
   const propsRef = useRef<AuroraProps>(props);
-  propsRef.current = props;
+
+  useEffect(() => {
+    propsRef.current = props;
+  }, [props]);
 
   const ctnDom = useRef<HTMLDivElement>(null);
 
@@ -126,18 +131,26 @@ export default function Aurora(props: AuroraProps) {
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: true
-    });
+    const isCompactViewport = window.matchMedia('(max-width: 767px)').matches;
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let renderer: Renderer;
+
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: !isCompactViewport,
+        dpr: isCompactViewport ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
+      });
+    } catch {
+      return;
+    }
+
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.canvas.style.backgroundColor = 'transparent';
-
-    let program: Program | undefined;
 
     function resize() {
       if (!ctn) return;
@@ -155,12 +168,13 @@ export default function Aurora(props: AuroraProps) {
       delete geometry.attributes.uv;
     }
 
+    let colorStopKey = colorStops.join('|');
     const colorStopsArray = colorStops.map(hex => {
       const c = new Color(hex);
       return [c.r, c.g, c.b];
     });
 
-    program = new Program(gl, {
+    const program = new Program(gl, {
       vertex: VERT,
       fragment: FRAG,
       uniforms: {
@@ -175,35 +189,65 @@ export default function Aurora(props: AuroraProps) {
     const mesh = new Mesh(gl, { geometry, program });
     ctn.appendChild(gl.canvas);
 
-    let animateId = 0;
-    const update = (t: number) => {
+    let animateId: number | null = null;
+    let isInViewport = true;
+    let isPageVisible = !document.hidden;
+
+    function startAnimation() {
+      if (isReducedMotion || !isInViewport || !isPageVisible || animateId !== null) return;
       animateId = requestAnimationFrame(update);
+    }
+
+    function update(t: number) {
+      animateId = null;
+      if (!isInViewport || !isPageVisible) return;
+
       const { time = t * 0.01, speed = 1.0 } = propsRef.current;
       if (program) {
         program.uniforms.uTime.value = time * speed * 0.1;
         program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? 1.0;
         program.uniforms.uBlend.value = propsRef.current.blend ?? blend;
         const stops = propsRef.current.colorStops ?? colorStops;
-        program.uniforms.uColorStops.value = stops.map((hex: string) => {
-          const c = new Color(hex);
-          return [c.r, c.g, c.b];
-        });
+        const nextColorStopKey = stops.join('|');
+        if (nextColorStopKey !== colorStopKey) {
+          colorStopKey = nextColorStopKey;
+          program.uniforms.uColorStops.value = stops.map((hex: string) => {
+            const c = new Color(hex);
+            return [c.r, c.g, c.b];
+          });
+        }
         renderer.render({ scene: mesh });
       }
+      startAnimation();
+    }
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      isInViewport = entry.isIntersecting;
+      if (isInViewport) startAnimation();
+    }, { rootMargin: '120px 0px' });
+    visibilityObserver.observe(ctn);
+
+    const handlePageVisibility = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) startAnimation();
     };
-    animateId = requestAnimationFrame(update);
+    document.addEventListener('visibilitychange', handlePageVisibility);
+
+    startAnimation();
 
     resize();
 
     return () => {
-      cancelAnimationFrame(animateId);
+      if (animateId !== null) cancelAnimationFrame(animateId);
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', handlePageVisibility);
       window.removeEventListener('resize', resize);
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas);
       }
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, [amplitude]);
+  }, [amplitude, blend, colorStops]);
 
   return <div ref={ctnDom} className="w-full h-full" />;
 }
