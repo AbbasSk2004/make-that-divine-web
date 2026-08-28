@@ -17,7 +17,7 @@ export default function Footer() {
         <p className="font-sans text-xs text-background/50">
           &copy; {new Date().getFullYear()} Make That Divine. All rights
           reserved.
-          
+          <br />
           Powered by{" "}
           <a
             href={DEVELOPER_URL}
@@ -27,6 +27,7 @@ export default function Footer() {
           >
             Skaiki.dev
           </a>
+          .
         </p>
 
         <a
