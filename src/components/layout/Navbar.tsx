@@ -6,7 +6,7 @@ import { PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "
 
 const links = ["Services", "Portfolio", "Process", "About"];
 
-export default function Navbar() {
+export default function Navbar({ bookingUrl = "" }: { bookingUrl?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const scrollPositionRef = useRef(0);
   const pointerStartRef = useRef({ x: 0, y: 0 });
@@ -41,6 +41,12 @@ export default function Navbar() {
   }, [isOpen]);
 
   const closeMenu = () => setIsOpen(false);
+
+  // The global booking URL wins when set; otherwise fall back to the on-page form.
+  const booking = bookingUrl.trim();
+  const bookingProps = booking
+    ? { href: booking, target: "_blank", rel: "noopener noreferrer" }
+    : { href: "#contact" };
 
   const startMenuPointer = (event: ReactPointerEvent<HTMLButtonElement>) => {
     pointerStartRef.current = { x: event.clientX, y: event.clientY };
@@ -110,7 +116,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            {...bookingProps}
             className="hidden bg-copper px-4 py-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors duration-300 hover:bg-copper/90 sm:inline-flex sm:px-5 sm:text-xs sm:tracking-wider"
           >
             Book a Call
@@ -161,7 +167,7 @@ export default function Navbar() {
               ))}
             </ul>
             <a
-              href="#contact"
+              {...bookingProps}
               onClick={closeMenu}
               className="mt-auto inline-flex items-center justify-center bg-copper px-5 py-4 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-copper/90"
             >

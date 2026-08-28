@@ -1,37 +1,8 @@
-const steps = [
-  {
-    number: "01",
-    title: "Discovery",
-    description: "We learn your voice, audience, and goals.",
-  },
-  {
-    number: "02",
-    title: "Receive Files",
-    description: "Secure upload via our client portal.",
-  },
-  {
-    number: "03",
-    title: "Edit",
-    description: "Professional editing, mixing, and mastering.",
-  },
-  {
-    number: "04",
-    title: "Review",
-    description: "You approve or request revisions.",
-  },
-  {
-    number: "05",
-    title: "Publish",
-    description: "We distribute to all major platforms.",
-  },
-  {
-    number: "06",
-    title: "Repurpose",
-    description: "Content clips and social assets delivered.",
-  },
-];
+import type { ProcessItem } from "@/types/content";
 
-export default function Process() {
+export default function Process({ steps }: { steps: ProcessItem[] }) {
+  if (steps.length === 0) return null;
+
   return (
     <section id="process" className="w-full bg-ivory/20 py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-4xl px-5 sm:px-6">
@@ -42,7 +13,7 @@ export default function Process() {
         <div className="space-y-12 sm:space-y-20">
           {steps.map((step, index) => (
             <div
-              key={step.number}
+              key={step.id}
               className="group relative flex items-start gap-4 sm:gap-12"
               style={{
                 marginLeft: index % 2 === 0 ? "0" : undefined,
@@ -50,8 +21,9 @@ export default function Process() {
               }}
             >
               <div className="flex-shrink-0">
+                {/* Step numbers follow the admin ordering, so they are derived, never stored. */}
                 <span className="font-serif text-5xl font-medium text-copper/20 sm:text-6xl md:text-8xl">
-                  {step.number}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
