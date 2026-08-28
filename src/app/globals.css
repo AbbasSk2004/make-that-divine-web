@@ -30,3 +30,22 @@
     overscroll-behavior-x: none;
   }
 }
+
+/* Admin sidebar nav — the only scrollable zone between the pinned logo and
+   profile sections; styled as a thin copper line (#d4a57e) so it reads as a
+   deliberate accent rather than a browser scrollbar. */
+@layer utilities {
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(212 165 126 / 0.4) transparent;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: rgb(212 165 126 / 0.4);
+    border-radius: 9999px;
+  }
+}
