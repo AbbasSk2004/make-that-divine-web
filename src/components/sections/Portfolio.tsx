@@ -24,6 +24,7 @@ export default function Portfolio({ items }: { items: PortfolioItem[] }) {
                   containerWidth="100%"
                   imageHeight="min(350px, 78vw)"
                   imageWidth="min(280px, 62vw)"
+                  imageSizes="(max-width: 640px) 62vw, 280px"
                   scaleOnHover={1.08}
                   rotateAmplitude={12}
                   showMobileWarning={false}

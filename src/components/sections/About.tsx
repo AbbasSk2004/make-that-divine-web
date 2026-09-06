@@ -1,4 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
+
 import type { AboutContent } from "@/types/content";
 
 export default function About({ about }: { about: AboutContent }) {
@@ -8,11 +9,18 @@ export default function About({ about }: { about: AboutContent }) {
         {/* Left: founder image with offset decorative frame */}
         <div className="relative mx-auto w-full max-w-md">
           <div className="absolute -bottom-3 -left-3 h-full w-full border border-taupe bg-transparent sm:-bottom-6 sm:-left-6" />
-          <img
-            src={about.image}
-            alt={about.imageAlt}
-            className="relative w-full object-cover"
-          />
+          {/* Fixed 4:5 box — the image URL comes from the database, so its real
+              dimensions are unknown at build time. Reserving the ratio the admin
+              preview already uses is what keeps this section from shifting on load. */}
+          <div className="relative aspect-[4/5] w-full overflow-hidden">
+            <Image
+              src={about.image}
+              alt={about.imageAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, 448px"
+              className="object-cover"
+            />
+          </div>
         </div>
 
         {/* Right: story */}

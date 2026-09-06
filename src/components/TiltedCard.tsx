@@ -1,15 +1,18 @@
 import type { SpringOptions } from 'motion/react';
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
 interface TiltedCardProps {
-  imageSrc: React.ComponentProps<'img'>['src'];
+  imageSrc: string;
   altText?: string;
   captionText?: string;
   containerHeight?: React.CSSProperties['height'];
   containerWidth?: React.CSSProperties['width'];
   imageHeight?: React.CSSProperties['height'];
   imageWidth?: React.CSSProperties['width'];
+  /** Widths the image is actually rendered at, for srcset selection. */
+  imageSizes?: string;
   scaleOnHover?: number;
   rotateAmplitude?: number;
   showMobileWarning?: boolean;
@@ -32,6 +35,7 @@ export default function TiltedCard({
   containerWidth = '100%',
   imageHeight = '300px',
   imageWidth = '300px',
+  imageSizes = '(max-width: 640px) 62vw, 280px',
   scaleOnHover = 1.1,
   rotateAmplitude = 14,
   showMobileWarning = true,
@@ -116,14 +120,16 @@ export default function TiltedCard({
           scale
         }}
       >
-        <motion.img
+        {/* `fill` rather than explicit width/height: the parent motion.div is
+            already sized to imageWidth/imageHeight, and the tilt/scale springs
+            live on that parent — the image itself holds no motion values, so it
+            does not need to be a motion component. */}
+        <Image
           src={imageSrc}
           alt={altText}
-          className="absolute top-0 left-0 object-cover rounded-[15px] will-change-transform [transform:translateZ(0)]"
-          style={{
-            width: imageWidth,
-            height: imageHeight
-          }}
+          fill
+          sizes={imageSizes}
+          className="object-cover rounded-[15px] will-change-transform [transform:translateZ(0)]"
         />
 
         {displayOverlayContent && overlayContent && (
