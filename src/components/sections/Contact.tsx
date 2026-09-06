@@ -6,11 +6,15 @@ import { useState, type FormEvent } from "react";
 import { sendMessage } from "@/api/public/messages";
 import { apiErrorMessage } from "@/api/api";
 import Magnet from "@/components/Magnet";
+import type { SocialLinks } from "@/types/content";
 
 const fieldClass =
   "border-b border-foreground/20 bg-transparent pb-3 font-sans text-base text-foreground placeholder:text-foreground/40 focus:border-copper focus:outline-none disabled:opacity-50";
 
-export default function Contact() {
+const contactLinkClass =
+  "block font-sans text-base text-foreground/70 transition-colors duration-200 hover:text-copper";
+
+export default function Contact({ socialLinks }: { socialLinks: SocialLinks }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
@@ -43,30 +47,36 @@ export default function Contact() {
             Let&rsquo;s make your podcast easier to run and impossible to ignore.
           </h2>
 
-          <div className="mt-8 space-y-3 sm:mt-12">
-            <a
-              href="mailto:hello@makethatdivine.com"
-              className="block font-sans text-base text-foreground/70 transition-colors duration-200 hover:text-copper"
-            >
-              hello@makethatdivine.com
-            </a>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block font-sans text-base text-foreground/70 transition-colors duration-200 hover:text-copper"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block font-sans text-base text-foreground/70 transition-colors duration-200 hover:text-copper"
-            >
-              LinkedIn
-            </a>
-          </div>
+          {/* Email, Instagram, and LinkedIn only — Facebook and TikTok stay in the footer. */}
+          {(socialLinks.email || socialLinks.instagram || socialLinks.linkedin) && (
+            <div className="mt-8 space-y-3 sm:mt-12">
+              {socialLinks.email && (
+                <a href={`mailto:${socialLinks.email}`} className={contactLinkClass}>
+                  {socialLinks.email}
+                </a>
+              )}
+              {socialLinks.instagram && (
+                <a
+                  href={socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={contactLinkClass}
+                >
+                  Instagram
+                </a>
+              )}
+              {socialLinks.linkedin && (
+                <a
+                  href={socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={contactLinkClass}
+                >
+                  LinkedIn
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Right: minimal form, or the confirmation that replaces it */}

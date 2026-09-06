@@ -27,7 +27,7 @@ export default async function Home() {
       <About about={content.about} />
       <Testimonials testimonials={content.testimonials} />
       <FAQ faqs={content.faq} />
-      <Contact />
+      <Contact socialLinks={content.socialLinks} />
     </main>
   );
 }

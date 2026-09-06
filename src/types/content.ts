@@ -71,6 +71,14 @@ export interface GlobalSettings {
   bookingUrl: string;
 }
 
+export interface SocialLinks {
+  email: string;
+  facebook: string;
+  instagram: string;
+  tiktok: string;
+  linkedin: string;
+}
+
 export interface SiteContent {
   hero: HeroContent;
   services: ServiceItem[];
@@ -80,4 +88,5 @@ export interface SiteContent {
   testimonials: TestimonialItem[];
   faq: FaqItem[];
   settings: GlobalSettings;
+  socialLinks: SocialLinks;
 }

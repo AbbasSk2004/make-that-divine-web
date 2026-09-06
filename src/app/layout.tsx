@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Montserrat, Lora, Dancing_Script } from "next/font/google";
+
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -19,12 +22,17 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Make That Divine",
-  description: "A premium podcasting portfolio.",
+  // Resolves every relative URL in child metadata (canonical, OG, Twitter)
+  // against the real domain instead of the deployment's own hostname, so Vercel
+  // preview URLs never advertise themselves as canonical.
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
   icons: {
     icon: "/logo-rounded.png",
     apple: "/logo-rounded.png",
   },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({
